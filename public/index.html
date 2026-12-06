@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: turn a vague project request into a brief you can defend</title>
+<meta name="description" content="Paste a project request. BriefReady separates what the client confirmed from what is unclear and what is missing, quotes the original wording, and gives you the questions to send back.">
+<meta name="theme-color" content="#fbfaf6">
+<meta property="og:title" content="BriefReady">
+<meta property="og:description" content="Separate what the client confirmed from what nobody has decided, with the original wording quoted beside every line.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="./" aria-label="BriefReady home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="20" height="20" rx="3" fill="none" stroke="#15181d" stroke-width="1.6"/>
+        <path d="M7 6.5v9M7 6.5h4.2a2.4 2.4 0 0 1 0 4.8H7m0 0h4.6a2.35 2.35 0 0 1 0 4.7H7" fill="none" stroke="#1f4ed8" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      BriefReady <span>for freelancers and small studios</span>
+    </a>
+    <nav class="nav">
+      <a href="#workbench">Review</a>
+      <a href="#suite">Test suite</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="eyebrow" data-enter>Project brief review</p>
+    <h1 data-enter>Turn a vague request into a brief you can defend.</h1>
+    <p class="lead" data-enter>
+      Paste the message your client sent. BriefReady separates what they actually confirmed from what is
+      unclear and what is missing, quotes their own words beside every line, and writes the questions you
+      still need answered. Nothing is filled in for you.
+    </p>
+    <div class="hero-meta" data-enter>
+      <span><b>0</b> invented facts</span>
+      <span><b>4</b> domain packs</span>
+      <span><b>40</b> test cases, run in your browser</span>
+      <span><b>No</b> account needed</span>
+    </div>
+  </section>
+
+  <section class="wrap bench" id="workbench">
+    <div class="card" data-enter>
+      <div class="card-head">
+        <h2>The request, pasted as you received it</h2>
+        <span class="meta" id="wordCount"></span>
+      </div>
+      <div class="card-body">
+        <div class="field">
+          <textarea id="src" aria-label="Paste the project request" placeholder="Build a modern website quickly. We need it live ASAP, budget is flexible."></textarea>
+          <div class="scan" id="scan" aria-hidden="true"></div>
+        </div>
+
+        <div class="controls">
+          <div>
+            <label class="mini" for="pack">Kind of work</label>
+            <select id="pack">
+              <option value="web">Web or app</option>
+              <option value="design">Design or brand</option>
+              <option value="content">Content or SEO</option>
+              <option value="video">Video</option>
+            </select>
+          </div>
+          <div>
+            <label class="mini" for="rate">Your hourly rate</label>
+            <div class="rate-wrap">
+              <input id="rate" type="number" min="100" max="20000" step="100" value="1200" aria-label="Your hourly rate in rupees">
+              <span class="rate-out" id="rateOut">₹1,200</span>
+            </div>
+          </div>
+          <div class="grow"></div>
+          <button class="ghost sm" id="btnExample" type="button">Use an example</button>
+          <button class="primary" id="btnAnalyse" type="button">Review the request</button>
+        </div>
+        <p class="hint">
+          <span>Your text stays in this tab. Nothing is uploaded.</span>
+          <span>Press Ctrl and Enter to run.</span>
+        </p>
+      </div>
+    </div>
+
+    <aside class="card side-note" data-enter>
+      <h3>What it will not do</h3>
+      <p>It will not guess a page count, a deadline or a price. A guess in a brief is the exact problem this tool exists to remove, so every empty field stays empty and gets a question instead.</p>
+      <ul>
+        <li>Every confirmed line keeps the phrase it came from.</li>
+        <li>A phrase is re-checked against your text before it is shown.</li>
+        <li>Open decisions are ranked by what guessing wrong would cost.</li>
+        <li>You can edit any line, and your edits are marked as yours.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="wrap" id="results" hidden>
+    <div class="risk">
+      <div>
+        <p class="eyebrow" style="margin-bottom:8px">Guess exposure</p>
+        <p class="big" id="riskMoney">₹0 to ₹0</p>
+        <p class="sub"><span id="riskLow">0 h</span> to <span id="riskHigh">0 h</span> of rework, <span id="riskRate">at ₹1,200 an hour</span></p>
+        <div class="riskbar"><i id="riskBarLow"></i></div>
+        <div class="risk-legend"><span>cheapest honest reading</span><span>most expensive</span></div>
+      </div>
+      <div class="risk-right">
+        <div class="stat"><b id="riskOpen">0</b><span>decisions still open</span></div>
+        <div class="stat"><b id="boardCount">0</b><span>confirmed lines</span></div>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <span class="dot" aria-hidden="true"></span>
+      <span><b id="ledProposed">0</b> phrases proposed</span>
+      <span class="sep">|</span>
+      <span><b id="ledFields">0</b> fields examined</span>
+      <span class="sep">|</span>
+      <span><b id="ledVerified">0</b> verified against your text</span>
+      <span class="sep">|</span>
+      <span><b id="ledRejected">0</b> rejected</span>
+      <button class="ghost sm" id="ledgerToggle" aria-expanded="false" aria-controls="ledgerPanel" type="button">What was rejected</button>
+    </div>
+    <div class="card" id="ledgerPanel" hidden>
+      <div class="card-body" id="ledgerRejects"></div>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <div class="card-head">
+          <h2>Original request</h2>
+          <span class="meta" id="sourceCount"></span>
+        </div>
+        <div class="card-body"><div id="source"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Review</h2>
+          <span class="meta">Click any card to find its phrase</span>
+        </div>
+        <div class="card-body"><div class="board" id="board"></div></div>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="card">
+        <div class="card-head">
+          <h2>Draft brief</h2>
+          <span class="meta">Click any line to edit it</span>
+        </div>
+        <div class="card-body"><div id="brief"></div></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="card">
+          <div class="card-head"><h2>Deliverables</h2><span class="meta">built from confirmed lines only</span></div>
+          <div class="card-body"><ul class="checklist" id="checklist"></ul></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Questions to send</h2>
+            <div class="tone" role="group" aria-label="Message tone">
+              <button type="button" data-tone="formal" class="on">Formal</button>
+              <button type="button" data-tone="whatsapp">WhatsApp</button>
+              <button type="button" data-tone="hinglish">Hinglish</button>
+            </div>
+          </div>
+          <div class="card-body"><ol class="qlist" id="questions"></ol></div>
+          <div class="card-body" style="border-top:1px solid var(--line);background:var(--panel)">
+            <p class="mini" style="font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px">Message preview</p>
+            <pre id="msgPreview" class="mono" style="white-space:pre-wrap;font-size:12.5px;line-height:1.6;color:var(--ink-2);margin:0"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="copyBrief" type="button">Copy brief</button>
+      <button id="copyQuestions" type="button">Copy message</button>
+      <button id="copyChecklist" type="button">Copy checklist</button>
+      <button id="printBrief" type="button">Print or save as PDF</button>
+      <button id="shareLink" type="button">Copy a share link</button>
+    </div>
+
+    <section class="card tests" id="suite">
+      <div class="card-head">
+        <h2>The suite, on your machine</h2>
+        <div style="display:flex;gap:8px">
+          <button class="sm" id="testsToggle" aria-expanded="false" aria-controls="testsBody" type="button">Show the cases</button>
+          <button class="sm" id="runTests" type="button">Run the 40 case suite</button>
+        </div>
+      </div>
+      <div class="card-body" id="testsBody" hidden>
+        <div class="metrics" id="testMetrics" hidden>
+          <div class="metric"><b id="mAccuracy">0%</b><span>field accuracy</span></div>
+          <div class="metric"><b id="mSpan">0%</b><span>quotes still found in source</span></div>
+          <div class="metric"><b id="mFalse">0</b><span>confirmed lines without a quote</span></div>
+          <div class="metric"><b id="mVague">0%</b><span>vague terms caught</span></div>
+          <div class="metric"><b id="mCases">0</b><span>cases passing</span></div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Case</th><th>Pack</th><th>Confirmed</th><th>Open</th><th>Result</th></tr></thead>
+            <tbody id="testRows"></tbody>
+          </table>
+        </div>
+        <p class="hint"><span>Every figure above is computed when you press the button, from the 40 cases in js/tests.js.</span></p>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>BriefReady, built by The Hellfire Coders</span>
+    <div class="foot-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="#workbench">Back to the review</a>
+    </div>
+    <span class="stamp">v1.0.0</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/engine.js"></script>
+<script src="js/tests.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("keydown", function (e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("btnAnalyse").click();
+  }
+});
+</script>
+</body>
+</html>

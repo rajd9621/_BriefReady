@@ -1,0 +1,171 @@
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --ink:#f4f1ea; --ink-dim:#9a958a; --card:#141416; --card-line:#2c2c30;
+    --field:#1b1b1e; --field-line:#34343a; --accent:#2e9e5b;
+    --btn:#f4f1ea; --btn-ink:#121212;
+  }
+  body.light-on{
+    --ink:#221d15; --ink-dim:#6f6455; --card:#fffdf8; --card-line:#e3dac8;
+    --field:#f7f2e6; --field-line:#ddd2ba; --accent:#1e7a44;
+    --btn:#221d15; --btn-ink:#fff8ea;
+  }
+  body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background:#070708; color:var(--ink);
+    min-height:100vh; overflow-x:hidden;
+    transition: background 0.9s ease, color 0.6s ease;
+  }
+  body.light-on{
+    background: radial-gradient(1150px 680px at 30% 28%, #4a2f13 0%, #221305 42%, #0a0705 78%, #070708 100%);
+  }
+  #page{ min-height:100vh; display:flex; flex-direction:column }
+  .topbar{
+    display:flex; align-items:center; gap:12px;
+    padding:22px 30px 0; font-size:13px; letter-spacing:2.2px;
+    color:var(--ink-dim); text-transform:uppercase;
+  }
+  .topbar .brand{ color:var(--ink); font-weight:700; letter-spacing:1.2px; font-size:17px; text-transform:none }
+  .topbar .pin{ width:15px; height:15px; flex:none }
+  body.light-on .topbar{ color:#b8a888 }
+  body.light-on .topbar .brand{ color:#f0e2c4 }
+  .scene{
+    flex:1; display:flex; align-items:center; justify-content:center;
+    gap:28px; padding:18px 30px 4px; position:relative; flex-wrap:wrap;
+  }
+
+  /* ---------------- STAGE (lamp + 3D creature) ----------------
+     Scaled up ~15% on desktop so the page feels full, not empty.
+     (CSS transform only: the stage's 470x560 layout and the JS
+     coordinates inside it are unchanged.) */
+  .stage{ position:relative; width:470px; height:560px; flex:none; max-width:92vw; transform:scale(1.15); transform-origin:bottom center }
+  .glow{
+    position:absolute; top:-6px; left:-64px; width:430px; height:430px; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,201,110,.40), rgba(255,180,80,.12) 46%, transparent 70%);
+    opacity:0; transition:opacity .9s; pointer-events:none;
+  }
+  body.light-on .glow{ opacity:1 }
+  .cone{
+    position:absolute; top:222px; left:9%; width:520px; height:330px;
+    background: linear-gradient(100deg, rgba(255,214,140,.30), rgba(255,190,90,.10) 50%, transparent 80%);
+    clip-path: polygon(6% 0, 26% 0, 96% 100%, 34% 100%);
+    opacity:0; transition:opacity .9s; pointer-events:none;
+  }
+  body.light-on .cone{ opacity:1 }
+  .floor-light{
+    position:absolute; bottom:34px; left:-24px; width:400px; height:74px; border-radius:50%;
+    background: radial-gradient(ellipse, rgba(255,200,110,.30), transparent 70%);
+    opacity:0; transition:opacity .9s; pointer-events:none;
+  }
+  body.light-on .floor-light{ opacity:1 }
+  .floorline{ position:absolute; left:0; right:0; bottom:64px; height:1px; background:rgba(255,255,255,.09) }
+  body.light-on .floorline{ background:rgba(255,214,150,.16) }
+
+  .lamp{ position:absolute; left:56px; bottom:64px; width:190px; z-index:3 }
+  .shade{
+    width:172px; height:88px; margin:0 auto;
+    background: linear-gradient(90deg,#0e0e11 0%,#2b2b31 20%,#4b4b54 44%,#2d2d33 70%,#0b0b0d 100%);
+    border:1px solid #3a3a3a;
+    clip-path: polygon(19% 0, 81% 0, 100% 100%, 0 100%);
+    transition: background .6s, box-shadow .6s; position:relative; z-index:2;
+  }
+  body.light-on .shade{
+    background: linear-gradient(90deg,#c9a96a 0%,#f7dc9e 24%,#fff3cb 50%,#f0c87a 74%,#b28c46 100%);
+    box-shadow: 0 0 54px 10px rgba(255,205,110,.45);
+  }
+  .bulb{
+    width:26px; height:26px; border-radius:50%; margin:-6px auto 0;
+    background:#26262b; border:1px solid #3c3c42; position:relative; z-index:1;
+    transition: background .5s, box-shadow .5s;
+  }
+  body.light-on .bulb{ background:#ffe9ae; box-shadow:0 0 34px 14px rgba(255,214,120,.85) }
+  .pole{ width:9px; height:212px; margin:2px auto 0; background:linear-gradient(90deg,#101013,#3d3d45,#101013) }
+  .base{ width:120px; height:15px; margin:0 auto; border-radius:50%; background:linear-gradient(90deg,#0c0c0e,#33333b,#0c0c0e) }
+
+  #pull{ position:absolute; left:196px; top:238px; width:120px; height:190px; z-index:5; cursor:grab; touch-action:none }
+  #pull:active{ cursor:grabbing }
+  #pull svg{ display:block; overflow:visible; width:120px; height:190px }
+  #gl{ position:absolute; inset:0; z-index:4; pointer-events:none }
+  /* Three.js setSize() writes inline width/height (470px) on the canvas,
+     which used to overflow the stage on phones and clip the creature.
+     !important beats the inline style; the 470x560 backing store is
+     simply scaled into the stage box. On desktop the stage is 470x560,
+     so nothing changes there. */
+  #gl canvas{ display:block; width:100% !important; height:100% !important }
+  #creatureShadow{
+    position:absolute; bottom:56px; left:312px; width:118px; height:16px; border-radius:50%;
+    background: radial-gradient(ellipse, rgba(0,0,0,.5), transparent 70%); z-index:2; pointer-events:none;
+  }
+  .hint{ text-align:center; padding:4px 16px 20px; color:var(--ink-dim); font-size:13.5px }
+  .hint button{
+    margin-left:10px; padding:6px 14px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--card-line); background:transparent; color:var(--ink); font-size:13px;
+  }
+  .hint button:hover{ border-color:var(--accent) }
+
+  /* ---------------- FORM SIDE: hidden until the light is on ---------------- */
+  .card{
+    width:440px; max-width:92vw; margin-left:-25px; background:var(--card); border:1px solid var(--card-line);
+    border-radius:18px; padding:36px 34px 28px; position:relative; z-index:3;
+    box-shadow: 0 24px 50px rgba(0,0,0,.35);
+    opacity:0; visibility:hidden; transform:translateX(34px) scale(.965);
+    transition: opacity .55s ease, transform .55s ease, visibility 0s linear .55s, background .7s, border-color .7s;
+  }
+  body.light-on .card{
+    opacity:1; visibility:visible; transform:none;
+    transition: opacity .8s ease .3s, transform .8s cubic-bezier(.22,1.2,.36,1) .3s, visibility 0s, background .7s, border-color .7s;
+  }
+  .card h1{ font-size:28px; line-height:1.25; font-weight:750 }
+  .card h1 .soft{ color:var(--ink-dim); font-weight:500 }
+  .card p.sub{ margin-top:8px; font-size:15px; color:var(--ink-dim); line-height:1.5 }
+  form{ margin-top:24px; display:flex; flex-direction:column; gap:15px }
+  label{ font-size:13px; letter-spacing:.4px; color:var(--ink-dim); display:block; margin-bottom:6px }
+  input{
+    width:100%; padding:14px 14px; border-radius:11px; font-size:15.5px;
+    background:var(--field); border:1px solid var(--field-line); color:var(--ink);
+    outline:none; transition:border-color .2s;
+  }
+  input:focus{ border-color:var(--accent) }
+  .err{ font-size:12.5px; color:#e0654f; min-height:15px; margin-top:-6px }
+  .submit{
+    margin-top:2px; padding:15px; border:none; border-radius:11px; cursor:pointer;
+    background:var(--btn); color:var(--btn-ink); font-size:16.5px; font-weight:700;
+    transition: transform .15s, background .5s, color .5s;
+  }
+  .submit:hover{ transform: translateY(-1px) }
+  .rowline{ display:flex; align-items:center; gap:12px; margin:18px 0 4px; color:var(--ink-dim); font-size:12px }
+  .rowline::before,.rowline::after{ content:""; flex:1; height:1px; background:var(--card-line) }
+  .alt{ text-align:center; font-size:14px; color:var(--ink-dim); margin-top:10px }
+  .alt a{ color:var(--ink); font-weight:650; cursor:pointer; text-decoration:underline; text-underline-offset:3px }
+  .status{ text-align:center; font-size:13px; color:var(--accent); min-height:17px; margin-top:10px; font-weight:600 }
+  .hidden{ display:none !important }
+
+  @media (max-width: 900px){
+    .stage{ transform: scale(.72); transform-origin: bottom center; height:480px; margin-bottom:-26px; overflow:hidden }
+    .scene{ gap:6px; padding-top:8px }
+    .card{ width:380px; padding:30px 26px 24px }
+    .card h1{ font-size:25px }
+    /* The top bar's long subtitle overflows a phone screen. */
+    .topbar > span:not(.brand){ display:none }
+    .topbar{ padding:18px 20px 0 }
+  }
+
+/* BriefReady additions: logo in the top bar, guest link, hint line. */
+.lamp-logo { width: 26px; height: 26px; border-radius: 6px; flex: none; }
+/* Hint under the scene: only while the light is off, so the page never
+   looks like a lone lamp in empty black. Bright and readable on black. */
+.lamp-hint{
+  text-align:center; padding:2px 18px 6px; font-size:15px; font-weight:600;
+  color:#f4f1ea; opacity:0; transition:opacity .5s ease;
+}
+body.light-off .lamp-hint{ opacity:1 }
+body.light-on .lamp-hint{ opacity:0 }
+/* Guest link: a solid blue pill with white text, clearly visible on the
+   dark lamp background in BOTH the lamp-off and lamp-on states. */
+.lamp-guest { text-align: center; padding: 8px 16px 26px; font-size: 14px; }
+.lamp-guest a{
+  display:inline-block; background:#1f4ed8; color:#ffffff; font-weight:700;
+  padding:11px 20px; border-radius:999px; cursor:pointer; text-decoration:none;
+  box-shadow:0 4px 16px rgba(31,78,216,.5);
+}
+.lamp-guest a:hover { background:#16399f; text-decoration:none; }

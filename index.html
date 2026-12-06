@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: turn a vague project request into a brief you can defend</title>
+<meta name="description" content="Paste a project request. BriefReady separates what the client confirmed from what is unclear and what is missing, quotes the original wording, and gives you the questions to send back.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="BriefReady">
+<meta property="og:description" content="Separate what the client confirmed from what nobody has decided, with the original wording quoted beside every line.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/loader.css">
+</head>
+<body class="is-loading">
+<div class="loader" id="loader" role="status" aria-label="Loading BriefReady">
+  <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="loader-top">
+    <span><b>BriefReady</b> &nbsp;·&nbsp; Workspace</span>
+    <span class="dot-live"><i></i> Starting up</span>
+  </div>
+  <div class="l1-center">
+    <img class="loader-mark" src="/assets/logo.png" alt="BriefReady" width="72" height="72">
+    <div class="wordmark" aria-label="BriefReady">
+      <span>B</span><span>R</span><span>I</span><span>E</span><span>F</span><span class="red">R</span><span class="red">E</span><span class="red">A</span><span class="red">D</span><span class="red">Y</span>
+    </div>
+    <p class="loader-tag">Vague request in. Clear, quote-verified brief out. Hold on while the workspace loads.</p>
+    <div class="loader-progress-wrap">
+      <div class="loader-progress-head">
+        <div class="loader-status" data-role="status">Reading your request</div>
+        <div class="loader-pct"><span data-role="pct">0</span><small>%</small></div>
+      </div>
+      <div class="track"><div class="fill" data-role="fill"></div></div>
+      <div class="loader-steps">
+        <span class="lstep">Read</span>
+        <span class="lstep">Split</span>
+        <span class="lstep">Verify quotes</span>
+        <span class="lstep">Sort buckets</span>
+        <span class="lstep">Build brief</span>
+      </div>
+      <div class="loader-scan" aria-hidden="true">
+        <div>&gt; briefready --init workspace</div>
+        <div data-role="scan2">&gt; waiting…</div>
+        <div data-role="scan3">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="root"></div>
+<script src="/theme-init.js"></script>
+<script src="/loader.js"></script>
+<script src="/js/engine.js"></script>
+<script src="/js/tests.js"></script>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

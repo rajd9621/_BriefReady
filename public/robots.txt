@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Replace example.com with the host you deploy to.
+Sitemap: https://example.com/sitemap.xml

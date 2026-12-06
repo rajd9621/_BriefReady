@@ -1,0 +1,92 @@
+/* BriefReady starting loader: the original loader file, exactly as given
+   (briefready-loading-animation__1.html): black background, red accents,
+   live neuron field that reacts to the cursor. The mark above the wordmark
+   is the site's blue logo, not the red box from the original file. */
+.loader{
+  position:fixed; inset:0; z-index:9999;
+  background:#0B0B0C; color:#F5F3EF;
+  display:flex; flex-direction:column;
+  transition:transform .85s cubic-bezier(.77,0,.18,1), opacity .5s ease;
+  overflow:hidden;
+}
+.loader.done{transform:translateY(-100%); pointer-events:none}
+.loader.hidden{display:none}
+.loader > *:not(.bg-canvas){position:relative; z-index:1}
+.bg-canvas{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; pointer-events:none}
+
+/* ============ CLASSIC LOADER ============ */
+.loader-top{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 22px; border-bottom:1px solid #232326;
+  font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8E8B87;
+}
+.loader-top b{color:#F5F3EF; font-weight:600}
+.loader-top .dot-live{display:inline-flex; align-items:center; gap:7px}
+.loader-top .dot-live i{width:7px;height:7px;border-radius:50%;background:#E10600;display:inline-block;animation:pulseDot 1s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.35; transform:scale(.75)}}
+
+.l1-center{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px 20px 10px; text-align:center;
+}
+.loader-mark{
+  width:72px;height:72px; border-radius:16px; display:block;
+  box-shadow:0 0 0 1px rgba(110,147,255,.35), 0 0 34px rgba(37,99,235,.45);
+  animation:markIn .6s cubic-bezier(.2,.9,.3,1.2) both; margin-bottom:26px;
+}
+@keyframes markIn{from{transform:scale(.6) rotate(-8deg); opacity:0} to{transform:scale(1) rotate(0); opacity:1}}
+
+.wordmark{
+  display:flex; overflow:hidden; line-height:.95;
+  font-weight:900; letter-spacing:-.03em; font-size:clamp(42px, 9vw, 84px); text-transform:uppercase;
+  will-change:transform;
+  font-family:"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wordmark span{display:inline-block; transform:translateY(110%); animation:letterUp .7s cubic-bezier(.2,.8,.2,1) forwards}
+.wordmark span.red{color:#E10600}
+.wordmark span:nth-child(1){animation-delay:.05s}.wordmark span:nth-child(2){animation-delay:.10s}
+.wordmark span:nth-child(3){animation-delay:.15s}.wordmark span:nth-child(4){animation-delay:.20s}
+.wordmark span:nth-child(5){animation-delay:.25s}.wordmark span:nth-child(6){animation-delay:.32s}
+.wordmark span:nth-child(7){animation-delay:.37s}.wordmark span:nth-child(8){animation-delay:.42s}
+.wordmark span:nth-child(9){animation-delay:.47s}.wordmark span:nth-child(10){animation-delay:.52s}
+@keyframes letterUp{to{transform:translateY(0)}}
+
+.loader-tag{
+  margin-top:14px; font-size:15px; color:#A8A5A0; font-weight:500; max-width:420px; line-height:1.5;
+  animation:fadeSimple .6s ease .55s both; will-change:transform;
+}
+@keyframes fadeSimple{from{opacity:0} to{opacity:1}}
+
+.loader-progress-wrap{width:min(520px, 86vw); margin-top:38px; text-align:left; will-change:transform}
+.loader-progress-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px}
+.loader-status{font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; color:#D8D5D0; min-height:18px}
+.loader-status::after{content:""; animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.loader-pct{font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-weight:600; font-size:28px; color:#fff; font-variant-numeric:tabular-nums}
+.loader-pct small{font-size:14px; color:#8E8B87}
+.track{height:8px; background:rgba(35,35,38,.9); border-radius:99px; overflow:hidden; position:relative}
+.fill{height:100%; width:0%; background:#E10600; border-radius:99px; transition:width .18s linear; position:relative}
+.fill::after{content:""; position:absolute; inset:0; background:repeating-linear-gradient(-55deg, rgba(255,255,255,.16) 0 10px, transparent 10px 20px); animation:stripeMove .7s linear infinite}
+@keyframes stripeMove{to{transform:translateX(28px)}}
+.loader-steps{display:flex; gap:6px; margin-top:14px; flex-wrap:wrap; justify-content:flex-start}
+.lstep{
+  font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  border:1px solid #2E2E32; color:#6E6B67; padding:6px 9px; border-radius:99px; transition:all .3s;
+}
+.lstep.active{border-color:#E10600; color:#fff; background:rgba(225,6,0,.14)}
+.lstep.done{border-color:#2E2E32; color:#2FBF71; background:rgba(47,191,113,.08)}
+
+.loader-scan{
+  width:min(520px,86vw); height:54px; margin-top:26px; border:1px solid #232326; border-radius:10px;
+  padding:10px 12px; font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; line-height:1.7; color:#7A7773; text-align:left;
+  overflow:hidden; background:rgba(16,16,18,.86);
+}
+.loader-scan .ok{color:#2FBF71}
+.loader-scan .warn{color:#F5A623}
+
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.15s !important}
+  .wordmark span{transform:none}
+}
+body.is-loading{overflow:hidden}

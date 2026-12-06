@@ -1,0 +1,36 @@
+{
+  "name": "briefready",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Turn a vague project request into a brief that separates confirmed requirements from unclear wording and missing decisions.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "test": "node scripts/test.js",
+    "check": "node scripts/check.js",
+    "e2e": "node scripts/flow-test.cjs",
+    "api": "node scripts/api-test.cjs",
+    "verify": "npm run check && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^5.6.205",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "puppeteer-core": "^24.43.1",
+    "vite": "^5.4.8"
+  },
+  "author": "The Hellfire Coders"
+}
